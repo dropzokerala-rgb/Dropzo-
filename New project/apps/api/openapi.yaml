@@ -1,0 +1,157 @@
+openapi: 3.0.3
+info:
+  title: Meesho-Style Commerce API
+  version: 0.1.0
+  description: MVP API contract for a supplier-reseller-customer social commerce platform.
+servers:
+  - url: http://localhost:4000/api
+paths:
+  /auth/request-otp:
+    post:
+      summary: Request OTP for login
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [phone]
+              properties:
+                phone:
+                  type: string
+      responses:
+        '200':
+          description: OTP sent
+  /auth/verify-otp:
+    post:
+      summary: Verify OTP and issue tokens
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [phone, otp]
+              properties:
+                phone:
+                  type: string
+                otp:
+                  type: string
+      responses:
+        '200':
+          description: Authenticated
+  /supplier/products:
+    get:
+      summary: List supplier products
+      responses:
+        '200':
+          description: Product list
+    post:
+      summary: Create product
+      responses:
+        '201':
+          description: Product created
+  /supplier/products/{productId}/inventory:
+    patch:
+      summary: Update variant inventory
+      parameters:
+        - in: path
+          name: productId
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Inventory updated
+  /reseller/catalog:
+    get:
+      summary: Browse approved products for resale
+      responses:
+        '200':
+          description: Catalog response
+  /reseller/products/{productId}/share-link:
+    post:
+      summary: Create reseller product share link
+      parameters:
+        - in: path
+          name: productId
+          required: true
+          schema:
+            type: string
+      responses:
+        '201':
+          description: Share link created
+  /reseller/earnings:
+    get:
+      summary: Get reseller earnings summary
+      responses:
+        '200':
+          description: Earnings response
+  /store/{shareCode}/product:
+    get:
+      summary: View product page from reseller share link
+      parameters:
+        - in: path
+          name: shareCode
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Product storefront response
+  /checkout:
+    post:
+      summary: Place an order
+      responses:
+        '201':
+          description: Order created
+  /orders/{orderId}:
+    get:
+      summary: Get order details
+      parameters:
+        - in: path
+          name: orderId
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Order details
+  /admin/approvals/products:
+    get:
+      summary: List products pending approval
+      responses:
+        '200':
+          description: Pending product approvals
+  /admin/payouts/release:
+    post:
+      summary: Release reseller payouts
+      responses:
+        '200':
+          description: Payout batch processed
+components:
+  schemas:
+    Product:
+      type: object
+      properties:
+        id:
+          type: string
+        title:
+          type: string
+        description:
+          type: string
+        basePrice:
+          type: number
+        status:
+          type: string
+    Order:
+      type: object
+      properties:
+        id:
+          type: string
+        orderStatus:
+          type: string
+        paymentStatus:
+          type: string
+        totalAmount:
+          type: number

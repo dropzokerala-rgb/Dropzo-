@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dropzo Admin</title>
+    <script src="/app-config.js"></script>
+    <style>
+      :root {
+        --surface: #ffffff;
+        --surface-soft: #fff7f1;
+        --text: #111827;
+        --muted: #6b7280;
+        --brand: #ff6b00;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        color: var(--text);
+        background:
+          radial-gradient(circle at top right, #ffe2cf 0%, transparent 24%),
+          linear-gradient(180deg, #fcfcfd 0%, #f6f8fb 100%);
+      }
+      .page {
+        max-width: 1180px;
+        margin: 0 auto;
+        padding: 24px 18px 40px;
+      }
+      .hero {
+        background: linear-gradient(135deg, #111827 0%, #1f2937 100%);
+        color: white;
+        border-radius: 28px;
+        padding: 26px;
+        margin-bottom: 18px;
+        box-shadow: 0 22px 44px rgba(17, 24, 39, 0.16);
+      }
+      .hero-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 16px;
+        flex-wrap: wrap;
+      }
+      .hero h1 {
+        margin: 0 0 8px;
+        font-size: 34px;
+      }
+      .hero p {
+        margin: 0;
+        max-width: 700px;
+        color: #d1d5db;
+        line-height: 1.5;
+      }
+      .refresh {
+        border: none;
+        background: linear-gradient(135deg, #ff6b00 0%, #ff8b38 100%);
+        color: white;
+        border-radius: 16px;
+        padding: 14px 18px;
+        font: inherit;
+        font-weight: 800;
+        cursor: pointer;
+      }
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 14px;
+        margin-bottom: 18px;
+      }
+      .stat {
+        background: var(--surface);
+        border: 1px solid #eef2f7;
+        border-radius: 22px;
+        padding: 20px;
+        box-shadow: 0 10px 24px rgba(17, 24, 39, 0.04);
+      }
+      .stat-label {
+        color: var(--muted);
+        font-size: 14px;
+      }
+      .stat strong {
+        display: block;
+        margin-top: 10px;
+        font-size: 32px;
+      }
+      .panel {
+        background: var(--surface);
+        border: 1px solid #eef2f7;
+        border-radius: 24px;
+        padding: 18px;
+        box-shadow: 0 10px 24px rgba(17, 24, 39, 0.04);
+      }
+      .panel-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 14px;
+        flex-wrap: wrap;
+      }
+      .panel-head h2 {
+        margin: 0;
+      }
+      .panel-sub {
+        color: var(--muted);
+        margin-top: 4px;
+      }
+      .orders {
+        display: grid;
+        gap: 14px;
+      }
+      .card {
+        background: var(--surface-soft);
+        border: 1px solid #ffe3d1;
+        border-radius: 22px;
+        padding: 18px;
+      }
+      .head {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        align-items: flex-start;
+        margin-bottom: 12px;
+        flex-wrap: wrap;
+      }
+      .card h3 {
+        margin: 0 0 6px;
+        font-size: 18px;
+      }
+      .meta {
+        color: var(--muted);
+        font-size: 14px;
+        margin: 6px 0 0;
+        line-height: 1.45;
+      }
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 7px 10px;
+        border-radius: 999px;
+        background: white;
+        color: var(--brand);
+        font-size: 12px;
+        font-weight: 800;
+      }
+      .pill::before {
+        content: "";
+        width: 8px;
+        height: 8px;
+        border-radius: 999px;
+        background: currentColor;
+      }
+      .row {
+        display: flex;
+        gap: 10px;
+        margin-top: 14px;
+        flex-wrap: wrap;
+      }
+      select,
+      button.assign,
+      button.status-btn {
+        border-radius: 16px;
+        padding: 13px 14px;
+        font: inherit;
+      }
+      select {
+        flex: 1 1 220px;
+        border: 1px solid #eadfd7;
+        background: white;
+      }
+      button.assign {
+        border: none;
+        background: linear-gradient(135deg, var(--brand) 0%, #ff8b38 100%);
+        color: white;
+        font-weight: 800;
+        cursor: pointer;
+        min-width: 140px;
+      }
+      button.status-btn {
+        border: none;
+        background: #111827;
+        color: white;
+        font-weight: 800;
+        cursor: pointer;
+        min-width: 120px;
+      }
+      .empty {
+        text-align: center;
+        color: var(--muted);
+        padding: 28px 12px;
+      }
+      @media (max-width: 900px) {
+        .stats {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <section class="hero">
+        <div class="hero-top">
+          <div>
+            <h1>Dropzo Admin</h1>
+            <p>Monitor live orders, assign riders faster, and keep the operation flowing from a clean startup-style control panel.</p>
+          </div>
+          <button class="refresh" id="refreshBtn">Refresh</button>
+        </div>
+      </section>
+
+      <section class="stats">
+        <div class="stat">
+          <div class="stat-label">Total Orders</div>
+          <strong id="totalOrders">0</strong>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Pending Orders</div>
+          <strong id="pendingOrders">0</strong>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Active Riders</div>
+          <strong id="activeRiders">0</strong>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <div>
+            <h2>Operations Queue</h2>
+            <div class="panel-sub" id="summary">Loading orders...</div>
+          </div>
+          <div style="min-width:260px;">
+            <div style="font-size:12px;color:#6b7280;margin-bottom:6px;">Backend API URL</div>
+            <input id="apiBase" value="" placeholder="https://your-backend-domain.com" style="width:100%;border:1px solid #eadfd7;background:white;border-radius:14px;padding:12px;font:inherit;" />
+          </div>
+        </div>
+        <div id="orders" class="orders"></div>
+      </section>
+    </div>
+
+    <script>
+      function apiBase() {
+        return document.getElementById("apiBase").value.trim() || window.getDropzoApiBase();
+      }
+
+      async function loadAdmin() {
+        const [ordersResponse, metaResponse] = await Promise.all([
+          fetch(`${apiBase()}/api/orders`),
+          fetch(`${apiBase()}/api/meta`)
+        ]);
+
+        const ordersData = await ordersResponse.json();
+        const metaData = await metaResponse.json();
+        const container = document.getElementById("orders");
+        const pendingOrders = ordersData.orders.filter((order) => order.status === "pending").length;
+        const activeRiders = metaData.riders.length;
+
+        document.getElementById("summary").textContent = `${ordersData.orders.length} orders in the system`;
+        document.getElementById("totalOrders").textContent = ordersData.orders.length;
+        document.getElementById("pendingOrders").textContent = pendingOrders;
+        document.getElementById("activeRiders").textContent = activeRiders;
+
+        if (!ordersData.orders.length) {
+          container.innerHTML = "<div class='empty'>No orders yet. Customer requests will appear here automatically.</div>";
+          return;
+        }
+
+        container.innerHTML = "";
+
+        ordersData.orders.forEach((order) => {
+          const card = document.createElement("div");
+          card.className = "card";
+          const riderOptions = [
+            '<option value="">Assign rider</option>',
+            ...metaData.riders.map((rider) => {
+              const selected = rider.id === order.riderId ? "selected" : "";
+              return `<option value="${rider.id}" ${selected}>${rider.name}${rider.phone ? ` (${rider.phone})` : ""}</option>`;
+            })
+          ].join("");
+          const statusOptions = ["pending", "accepted", "picked", "out_for_delivery", "delivered"]
+            .map((status) => `<option value="${status}" ${status === order.status ? "selected" : ""}>${status.replaceAll("_", " ")}</option>`)
+            .join("");
+
+          card.innerHTML = `
+            <div class="head">
+              <div>
+                <h3>${order.itemName}</h3>
+                <div class="meta">Order ID: ${order.id}</div>
+              </div>
+              <span class="pill">${order.status.replaceAll("_", " ")}</span>
+            </div>
+            <div class="meta"><strong>Customer:</strong> ${order.customerName} (${order.customerPhone})</div>
+            <div class="meta"><strong>Shop:</strong> ${order.shopPreference}</div>
+            <div class="meta"><strong>Address:</strong> ${order.deliveryAddress}</div>
+            <div class="meta"><strong>Fee:</strong> Rs. ${order.estimatedFee}</div>
+            <div class="meta"><strong>Assigned Rider:</strong> ${order.riderName || "Not assigned"}</div>
+            <div class="row">
+              <select data-order-id="${order.id}">${riderOptions}</select>
+              <button class="assign" data-action="assign" data-order-id="${order.id}">Assign Rider</button>
+            </div>
+            <div class="row">
+              <select data-status-order-id="${order.id}">${statusOptions}</select>
+              <button class="status-btn" data-action="status" data-order-id="${order.id}">Update Status</button>
+            </div>
+          `;
+          container.appendChild(card);
+        });
+      }
+
+      async function assignRider(orderId, riderId) {
+        if (!riderId) {
+          alert("Please pick a rider first.");
+          return;
+        }
+
+        await fetch(`${apiBase()}/api/orders/${orderId}/assign`, {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ riderId })
+        });
+
+        loadAdmin();
+      }
+
+      async function updateStatus(orderId, status) {
+        await fetch(`${apiBase()}/api/orders/${orderId}/status`, {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ status })
+        });
+
+        loadAdmin();
+      }
+
+      document.getElementById("refreshBtn").addEventListener("click", loadAdmin);
+      document.getElementById("apiBase").addEventListener("change", (event) => {
+        window.setDropzoApiBase(event.target.value.trim());
+      });
+      document.getElementById("apiBase").value = window.getDropzoApiBase();
+
+      document.addEventListener("click", async (event) => {
+        const button = event.target.closest("button[data-action='assign']");
+        if (button) {
+          const orderId = button.dataset.orderId;
+          const select = document.querySelector(`select[data-order-id='${orderId}']`);
+          await assignRider(orderId, select.value);
+          return;
+        }
+
+        const statusButton = event.target.closest("button[data-action='status']");
+        if (!statusButton) return;
+        const orderId = statusButton.dataset.orderId;
+        const select = document.querySelector(`select[data-status-order-id='${orderId}']`);
+        await updateStatus(orderId, select.value);
+      });
+
+      loadAdmin();
+      setInterval(loadAdmin, 5000);
+    </script>
+  </body>
+</html>

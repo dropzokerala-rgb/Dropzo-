@@ -1,0 +1,21 @@
+{
+  "name": "local-delivery-mvp",
+  "private": true,
+  "version": "1.0.0",
+  "workspaces": [
+    "backend",
+    "user-app",
+    "rider-app"
+  ],
+  "scripts": {
+    "generate:web-config": "node scripts/generate-web-config.js",
+    "start": "concurrently -k \"npm run start --workspace backend\" \"npm run start --workspace user-app\" \"npm run start --workspace rider-app\"",
+    "start:backend": "npm run start --workspace backend",
+    "start:user": "npm run start --workspace user-app",
+    "start:rider": "npm run start --workspace rider-app",
+    "install:all": "npm install --workspaces"
+  },
+  "devDependencies": {
+    "concurrently": "^9.0.1"
+  }
+}

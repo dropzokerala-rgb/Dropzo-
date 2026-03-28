@@ -1,0 +1,498 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#ff6b00" />
+    <title>Dropzo Rider</title>
+    <script src="/app-config.js"></script>
+    <style>
+      :root {
+        --surface: #ffffff;
+        --text: #1f2937;
+        --muted: #6b7280;
+        --brand: #ff6b00;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        color: var(--text);
+        background:
+          radial-gradient(circle at top left, #ffe4d1 0%, transparent 26%),
+          linear-gradient(180deg, #fffaf7 0%, #fff3eb 100%);
+      }
+      .page {
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 24px 16px;
+      }
+      .phone {
+        width: 100%;
+        max-width: 430px;
+        min-height: 880px;
+        background: var(--surface);
+        border-radius: 34px;
+        overflow: hidden;
+        border: 1px solid #f4d7c4;
+        box-shadow: 0 24px 60px rgba(17, 24, 39, 0.12);
+        position: relative;
+      }
+      .top {
+        padding: 20px 20px 16px;
+        background: linear-gradient(135deg, #111827 0%, #1f2937 100%);
+        color: white;
+      }
+      .statusbar {
+        display: flex;
+        justify-content: space-between;
+        font-size: 12px;
+        opacity: 0.92;
+        margin-bottom: 18px;
+      }
+      .brand {
+        font-size: 12px;
+        letter-spacing: 1.6px;
+        font-weight: 800;
+        margin-bottom: 10px;
+        color: #ffbe97;
+      }
+      .title {
+        font-size: 28px;
+        line-height: 1.1;
+        font-weight: 900;
+        margin: 0 0 8px;
+      }
+      .subtitle {
+        margin: 0;
+        color: #d1d5db;
+        line-height: 1.45;
+      }
+      .content {
+        padding: 18px 18px 96px;
+      }
+      .section,
+      .order {
+        background: white;
+        border: 1px solid #f1f5f9;
+        border-radius: 24px;
+        padding: 18px;
+        margin-bottom: 14px;
+        box-shadow: 0 10px 24px rgba(17, 24, 39, 0.04);
+      }
+      .section-head,
+      .order-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 12px;
+      }
+      .section-head h2,
+      .order-head h3 {
+        margin: 0;
+      }
+      .mini,
+      .muted {
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 1.4;
+      }
+      label {
+        display: block;
+        margin-bottom: 6px;
+        font-size: 13px;
+        font-weight: 800;
+      }
+      input,
+      select {
+        width: 100%;
+        border: 1px solid #ebe5e1;
+        background: #ffffff;
+        border-radius: 16px;
+        padding: 14px;
+        font: inherit;
+        margin-bottom: 12px;
+      }
+      button {
+        width: 100%;
+        border: none;
+        border-radius: 16px;
+        padding: 13px 14px;
+        font: inherit;
+        font-weight: 800;
+        cursor: pointer;
+      }
+      .primary {
+        background: linear-gradient(135deg, var(--brand) 0%, #ff8b38 100%);
+        color: white;
+      }
+      .secondary {
+        background: #fff1e8;
+        color: var(--brand);
+      }
+      .ghost {
+        background: #111827;
+        color: white;
+      }
+      .row {
+        display: flex;
+        gap: 10px;
+      }
+      .row > * { flex: 1; }
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 7px 10px;
+        border-radius: 999px;
+        background: #fff1e8;
+        color: var(--brand);
+        font-size: 12px;
+        font-weight: 800;
+      }
+      .pill::before {
+        content: "";
+        width: 8px;
+        height: 8px;
+        border-radius: 999px;
+        background: currentColor;
+      }
+      .empty {
+        text-align: center;
+        padding: 20px 12px 6px;
+        color: var(--muted);
+      }
+      .nav {
+        position: absolute;
+        left: 14px;
+        right: 14px;
+        bottom: 14px;
+        background: rgba(255, 255, 255, 0.98);
+        border: 1px solid #f1f5f9;
+        border-radius: 24px;
+        padding: 10px 12px;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+        box-shadow: 0 16px 34px rgba(17, 24, 39, 0.09);
+      }
+      .nav-item {
+        text-align: center;
+        font-size: 12px;
+        color: #9ca3af;
+        font-weight: 700;
+        padding: 8px 4px;
+        border-radius: 14px;
+      }
+      .nav-item.active {
+        color: var(--brand);
+        background: #fff1e8;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <div class="phone">
+        <div class="top">
+          <div class="statusbar">
+            <span>9:41</span>
+            <span>4G 100%</span>
+          </div>
+          <div class="brand">DROPZO RIDER</div>
+          <h1 class="title">Fast dispatch, clean operations.</h1>
+          <p class="subtitle">Accept nearby tasks, move them through pickup, and close deliveries with a real operator-style UI.</p>
+        </div>
+
+        <div class="content">
+          <div class="section">
+            <div class="section-head">
+              <div>
+                <h2>Rider Session</h2>
+                <div class="mini">Use OTP on a hosted domain, or local fallback on localhost</div>
+              </div>
+              <span class="pill">Online</span>
+            </div>
+            <label for="riderPhone">Phone</label>
+            <input id="riderPhone" value="+919000000001" />
+            <label for="riderName">Name (optional)</label>
+            <input id="riderName" value="" placeholder="Will auto-fill if left empty" />
+            <label for="apiBase">Backend API URL</label>
+            <input id="apiBase" value="" placeholder="https://your-backend-domain.com" />
+            <div id="recaptcha-container" style="margin-bottom:12px;"></div>
+            <label for="otpCode">OTP code</label>
+            <input id="otpCode" value="" placeholder="Enter verification code" />
+            <label for="riderId">Select rider</label>
+            <select id="riderId"></select>
+            <div class="row">
+              <button class="primary" id="sendOtpBtn">Send OTP</button>
+              <button class="secondary" id="verifyOtpBtn">Verify OTP</button>
+            </div>
+            <div class="row" style="margin-top:10px;">
+              <button class="secondary" id="loginBtn">Fallback Access</button>
+              <button class="secondary" id="loadOrdersBtn">Load Orders</button>
+            </div>
+            <div class="mini" id="authHint" style="margin-top:12px;">On localhost, real Firebase phone OTP is blocked by Firebase domain rules, so the page falls back to simple phone access.</div>
+          </div>
+
+          <div class="section">
+            <div class="section-head">
+              <div>
+                <h2>Active Queue</h2>
+                <div class="mini">Pending and assigned orders</div>
+              </div>
+            </div>
+            <div id="orders"></div>
+          </div>
+        </div>
+
+        <div class="nav">
+          <div class="nav-item">Dashboard</div>
+          <div class="nav-item active">Tasks</div>
+          <div class="nav-item">Account</div>
+        </div>
+      </div>
+    </div>
+
+    <script type="module">
+      import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+      import { getAuth, RecaptchaVerifier, signInWithPhoneNumber } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+
+      let riders = [];
+      let currentRider = null;
+      let confirmationResult = null;
+      let recaptchaVerifier = null;
+      const firebaseApp = initializeApp(window.DROPZO_CONFIG.firebase);
+      const auth = getAuth(firebaseApp);
+
+      function apiBase() {
+        return document.getElementById("apiBase").value.trim() || window.getDropzoApiBase();
+      }
+
+      function formatStatus(status) {
+        return status.replaceAll("_", " ").replace(/\b\w/g, (char) => char.toUpperCase());
+      }
+
+      async function loadMeta() {
+        const response = await fetch(`${apiBase()}/api/meta`);
+        const data = await response.json();
+        riders = data.riders;
+        const select = document.getElementById("riderId");
+
+        if (!riders.length) {
+          select.innerHTML = `<option value="">No riders yet</option>`;
+          return;
+        }
+
+        select.innerHTML = riders.map((rider) => `
+          <option value="${rider.id}">${rider.name}${rider.phone ? ` (${rider.phone})` : ""}</option>
+        `).join("");
+
+        if (currentRider) {
+          select.value = currentRider.id;
+        }
+      }
+
+      async function loginRider() {
+        const name = document.getElementById("riderName").value.trim();
+        const phone = document.getElementById("riderPhone").value.trim();
+
+        if (!phone) {
+          alert("Please enter rider phone number.");
+          return null;
+        }
+
+        const response = await fetch(`${apiBase()}/api/auth/login`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            role: "rider",
+            name,
+            phone
+          })
+        });
+
+        const data = await response.json();
+        currentRider = data.user;
+        localStorage.setItem("dropzo_rider", JSON.stringify(currentRider));
+        document.getElementById("riderName").value = currentRider.name || "";
+        await loadMeta();
+        document.getElementById("riderId").value = currentRider.id;
+        return currentRider;
+      }
+
+      function canUseRealPhoneOtp() {
+        return location.hostname !== "localhost" && location.hostname !== "127.0.0.1";
+      }
+
+      function getVerifier() {
+        if (!recaptchaVerifier) {
+          recaptchaVerifier = new RecaptchaVerifier(auth, "recaptcha-container", {
+            size: "normal"
+          });
+        }
+        return recaptchaVerifier;
+      }
+
+      async function sendOtp() {
+        const phone = document.getElementById("riderPhone").value.trim();
+
+        if (!phone) {
+          alert("Please enter rider phone number.");
+          return;
+        }
+
+        if (!canUseRealPhoneOtp()) {
+          await loginRider();
+          alert("Localhost fallback used. For real OTP, host this page on a non-local domain and enable Phone Auth in Firebase.");
+          return;
+        }
+
+        try {
+          confirmationResult = await signInWithPhoneNumber(auth, phone, getVerifier());
+          document.getElementById("authHint").textContent = "OTP sent. Enter the verification code to continue.";
+        } catch (error) {
+          document.getElementById("authHint").textContent = `OTP failed: ${error.message}`;
+        }
+      }
+
+      async function verifyOtp() {
+        if (!canUseRealPhoneOtp()) {
+          await loginRider();
+          loadOrders();
+          return;
+        }
+
+        const code = document.getElementById("otpCode").value.trim();
+        if (!confirmationResult || !code) {
+          alert("Send OTP first, then enter the verification code.");
+          return;
+        }
+
+        try {
+          await confirmationResult.confirm(code);
+          await loginRider();
+          document.getElementById("authHint").textContent = "Phone verified successfully.";
+          loadOrders();
+        } catch (error) {
+          document.getElementById("authHint").textContent = `Verification failed: ${error.message}`;
+        }
+      }
+
+      async function loadOrders() {
+        if (!currentRider) {
+          const stored = localStorage.getItem("dropzo_rider");
+          if (stored) {
+            currentRider = JSON.parse(stored);
+            document.getElementById("riderName").value = currentRider.name || "";
+            document.getElementById("riderPhone").value = currentRider.phone || "";
+          }
+        }
+
+        const riderId = document.getElementById("riderId").value;
+        const response = await fetch(`${apiBase()}/api/orders`);
+        const data = await response.json();
+        const visibleOrders = data.orders.filter(
+          (order) => order.status !== "delivered" && (!order.riderId || order.riderId === riderId)
+        );
+        const rider = riders.find((entry) => entry.id === riderId) || currentRider;
+        const container = document.getElementById("orders");
+
+        if (!visibleOrders.length) {
+          container.innerHTML = "<div class='empty'>No active orders right now. New jobs will show up here automatically.</div>";
+          return;
+        }
+
+        container.innerHTML = visibleOrders.map((order) => `
+          <div class="order">
+            <div class="order-head">
+              <div>
+                <h3 style="margin:0 0 6px;">${order.itemName}</h3>
+                <div class="mini">Customer: ${order.customerName}</div>
+              </div>
+              <span class="pill">${formatStatus(order.status)}</span>
+            </div>
+            <div class="muted">Shop: ${order.shopPreference}</div>
+            <div class="muted" style="margin-top:6px;">Address: ${order.deliveryAddress}</div>
+            <div class="muted" style="margin-top:6px;">Assigned: ${order.riderName || "Not assigned"}</div>
+            <div class="row" style="margin-top:14px;">
+              <button class="primary" onclick="riderDecision('${order.id}','accept')">Accept</button>
+              <button class="secondary" onclick="riderDecision('${order.id}','reject')">Reject</button>
+            </div>
+            <div class="row" style="margin-top:10px;">
+              <button class="secondary" onclick="updateStatus('${order.id}','picked')">Picked</button>
+              <button class="ghost" onclick="updateStatus('${order.id}','out_for_delivery')">Out for delivery</button>
+            </div>
+            <div style="margin-top:10px;">
+              <button class="primary" onclick="updateStatus('${order.id}','delivered')">Delivered</button>
+            </div>
+          </div>
+        `).join("");
+
+        window._selectedRider = rider;
+      }
+
+      async function riderDecision(orderId, decision) {
+        if (!window._selectedRider) {
+          alert("Please choose a rider first.");
+          return;
+        }
+
+        await fetch(`${apiBase()}/api/orders/${orderId}/rider-decision`, {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            riderId: window._selectedRider.id,
+            decision
+          })
+        });
+        loadOrders();
+      }
+
+      async function updateStatus(orderId, status) {
+        if (!window._selectedRider) {
+          alert("Please choose a rider first.");
+          return;
+        }
+
+        await fetch(`${apiBase()}/api/orders/${orderId}/status`, {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            riderId: window._selectedRider.id,
+            riderName: window._selectedRider.name,
+            status
+          })
+        });
+        loadOrders();
+      }
+
+      document.getElementById("sendOtpBtn").addEventListener("click", sendOtp);
+      document.getElementById("verifyOtpBtn").addEventListener("click", verifyOtp);
+      document.getElementById("apiBase").addEventListener("change", (event) => {
+        window.setDropzoApiBase(event.target.value.trim());
+      });
+      document.getElementById("loginBtn").addEventListener("click", async () => {
+        await loginRider();
+        loadOrders();
+      });
+      document.getElementById("loadOrdersBtn").addEventListener("click", loadOrders);
+      document.getElementById("apiBase").value = window.getDropzoApiBase();
+      const storedRider = localStorage.getItem("dropzo_rider");
+      if (storedRider) {
+        currentRider = JSON.parse(storedRider);
+        document.getElementById("riderName").value = currentRider.name || "";
+        document.getElementById("riderPhone").value = currentRider.phone || "";
+      }
+      loadMeta().then(() => {
+        if (currentRider) {
+          document.getElementById("riderId").value = currentRider.id;
+        }
+        loadOrders();
+      });
+      setInterval(loadOrders, 5000);
+    </script>
+  </body>
+</html>

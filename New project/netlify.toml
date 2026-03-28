@@ -1,0 +1,28 @@
+[build]
+  publish = "backend/public"
+  command = "node scripts/generate-web-config.js"
+
+[[redirects]]
+  from = "/"
+  to = "/home.html"
+  status = 200
+
+[[redirects]]
+  from = "/user"
+  to = "/user.html"
+  status = 200
+
+[[redirects]]
+  from = "/rider"
+  to = "/rider.html"
+  status = 200
+
+[[redirects]]
+  from = "/admin"
+  to = "/index.html"
+  status = 200
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Cache-Control = "no-cache"

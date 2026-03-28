@@ -1,0 +1,39 @@
+{
+  "hosting": {
+    "public": "backend/public",
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**"
+    ],
+    "headers": [
+      {
+        "source": "**/*.@(js|html|json)",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "no-cache"
+          }
+        ]
+      }
+    ],
+    "rewrites": [
+      {
+        "source": "/",
+        "destination": "/home.html"
+      },
+      {
+        "source": "/user",
+        "destination": "/user.html"
+      },
+      {
+        "source": "/rider",
+        "destination": "/rider.html"
+      },
+      {
+        "source": "/admin",
+        "destination": "/index.html"
+      }
+    ]
+  }
+}

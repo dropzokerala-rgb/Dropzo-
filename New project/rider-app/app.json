@@ -1,0 +1,11 @@
+{
+  "expo": {
+    "name": "Delivery Rider App",
+    "slug": "delivery-rider-app",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "assetBundlePatterns": [
+      "**/*"
+    ]
+  }
+}

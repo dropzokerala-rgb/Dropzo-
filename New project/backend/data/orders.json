@@ -1,0 +1,48 @@
+{
+  "orders": [
+    {
+      "id": "ord_1774689253092_129",
+      "userId": "9999999999",
+      "customerName": "Demo User",
+      "customerPhone": "9999999999",
+      "itemName": "oreo",
+      "shopPreference": "Fresh Mart",
+      "deliveryAddress": "12 Lake View Road, Bengaluru",
+      "estimatedFee": 59,
+      "status": "delivered",
+      "riderId": "rider_1774689612325_4",
+      "riderName": "Ravi",
+      "createdAt": "2026-03-28T09:14:13.092Z",
+      "updatedAt": "2026-03-28T09:21:29.171Z"
+    },
+    {
+      "id": "ord_1774689222306_608",
+      "userId": "9999999999",
+      "customerName": "Demo User",
+      "customerPhone": "9999999999",
+      "itemName": "Milk packets",
+      "shopPreference": "Fresh Mart",
+      "deliveryAddress": "12 Lake View Road, Bengaluru",
+      "estimatedFee": 59,
+      "status": "pending",
+      "riderId": "",
+      "riderName": "",
+      "createdAt": "2026-03-28T09:13:42.305Z",
+      "updatedAt": "2026-03-28T09:13:42.305Z"
+    }
+  ],
+  "riders": [
+    {
+      "id": "rider_1774689612325_4",
+      "name": "Ravi",
+      "phone": "9000000001"
+    }
+  ],
+  "users": [
+    {
+      "id": "user_1774689649415_138",
+      "name": "sara",
+      "phone": "9999999999"
+    }
+  ]
+}

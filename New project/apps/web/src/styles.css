@@ -1,0 +1,382 @@
+:root {
+  font-family: "Segoe UI", sans-serif;
+  color: #132018;
+  background:
+    radial-gradient(circle at top left, rgba(239, 189, 120, 0.4), transparent 25%),
+    linear-gradient(180deg, #fff8ef 0%, #f6efe4 45%, #efe5d4 100%);
+  line-height: 1.5;
+  font-weight: 400;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+}
+
+button {
+  border: 0;
+  border-radius: 999px;
+  background: #1f5c46;
+  color: #fff9f0;
+  padding: 0.95rem 1.4rem;
+  font: inherit;
+  cursor: pointer;
+}
+
+button.secondary,
+button.tab-button {
+  background: rgba(31, 92, 70, 0.08);
+  color: #1f5c46;
+}
+
+button.tab-button--active {
+  background: #1f5c46;
+  color: #fff9f0;
+}
+
+input {
+  border: 1px solid rgba(19, 32, 24, 0.18);
+  border-radius: 14px;
+  padding: 0.75rem 0.9rem;
+  font: inherit;
+  width: 100%;
+}
+
+.page-shell {
+  width: min(1180px, calc(100vw - 2rem));
+  margin: 0 auto;
+  padding: 2rem 0 4rem;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: 1.4fr 0.9fr;
+  gap: 1.5rem;
+  align-items: stretch;
+  margin-bottom: 2rem;
+}
+
+.hero__copy,
+.hero__panel,
+.panel,
+.product-card {
+  border: 1px solid rgba(19, 32, 24, 0.08);
+  border-radius: 28px;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 16px 40px rgba(30, 45, 34, 0.08);
+}
+
+.hero__copy {
+  padding: 2.5rem;
+  background: rgba(255, 249, 240, 0.75);
+}
+
+.hero__copy h1 {
+  margin: 0.6rem 0 1rem;
+  font-size: clamp(2.4rem, 5vw, 4.8rem);
+  line-height: 0.95;
+  max-width: 12ch;
+}
+
+.hero__copy p {
+  max-width: 65ch;
+  font-size: 1.05rem;
+}
+
+.eyebrow,
+.section-heading span,
+.product-card__badge,
+.checkout-card small {
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.75rem;
+  color: #875b1f;
+}
+
+.hero__actions,
+.tab-bar {
+  display: flex;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+  margin-top: 1rem;
+}
+
+.status-banner {
+  padding: 0.85rem 1rem;
+  border-radius: 18px;
+  background: rgba(31, 92, 70, 0.08);
+  color: #1f5c46;
+}
+
+.hero__panel {
+  padding: 1.25rem;
+  background: linear-gradient(180deg, rgba(25, 30, 24, 0.94), rgba(38, 51, 42, 0.9));
+  display: grid;
+  gap: 1rem;
+}
+
+.metric-card {
+  border-radius: 22px;
+  padding: 1.2rem;
+  background: rgba(255, 250, 245, 0.9);
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.metric-card--dark {
+  background: rgba(244, 236, 222, 0.12);
+  color: #f5eee2;
+}
+
+.metric-card--accent {
+  background: #d97d38;
+  color: #fff8f1;
+}
+
+.metric-card strong {
+  font-size: 2rem;
+}
+
+.section-grid {
+  display: grid;
+  grid-template-columns: 0.8fr 1.2fr;
+  gap: 1.25rem;
+  align-items: start;
+  margin-bottom: 1.25rem;
+}
+
+.stack-section {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.two-column {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.section-heading {
+  padding: 1rem 0;
+}
+
+.section-heading h2 {
+  margin: 0.4rem 0 0;
+  font-size: clamp(1.6rem, 3vw, 2.4rem);
+}
+
+.panel {
+  padding: 1.5rem;
+  background: rgba(255, 252, 246, 0.74);
+}
+
+.panel--dark {
+  background: linear-gradient(135deg, #234837, #122c24);
+  color: #f8f1e7;
+}
+
+.panel--highlight {
+  background: linear-gradient(135deg, rgba(217, 125, 56, 0.22), rgba(255, 252, 246, 0.9));
+}
+
+.check-list {
+  margin: 0;
+  padding-left: 1.2rem;
+}
+
+.approval-list,
+.data-list {
+  display: grid;
+  gap: 0.85rem;
+  margin-top: 1rem;
+}
+
+.approval-row,
+.data-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem;
+  border-radius: 18px;
+  align-items: start;
+}
+
+.approval-row {
+  background: rgba(255, 248, 240, 0.1);
+}
+
+.data-row {
+  background: rgba(31, 92, 70, 0.06);
+}
+
+.approval-row div,
+.data-row div {
+  display: grid;
+  gap: 0.2rem;
+}
+
+.data-row p,
+.approval-row span {
+  margin: 0;
+  color: #53645a;
+}
+
+.mini-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem;
+  margin-bottom: 1rem;
+}
+
+.panel-copy {
+  margin: 0;
+}
+
+.row-actions {
+  display: grid;
+  gap: 0.5rem;
+  justify-items: end;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  padding: 0.35rem 0.75rem;
+  font-size: 0.8rem;
+  text-transform: capitalize;
+}
+
+.pill--active,
+.pill--approved,
+.pill--delivered {
+  background: rgba(31, 92, 70, 0.12);
+  color: #1f5c46;
+}
+
+.pill--pending,
+.pill--confirmed {
+  background: rgba(217, 125, 56, 0.16);
+  color: #9b5218;
+}
+
+.pill--suspended,
+.pill--paused {
+  background: rgba(108, 34, 34, 0.12);
+  color: #7a2f2f;
+}
+
+.pill--shipped {
+  background: rgba(33, 73, 138, 0.14);
+  color: #255087;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+  margin-bottom: 1rem;
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.product-card {
+  padding: 1.3rem;
+  background: rgba(255, 252, 246, 0.86);
+}
+
+.product-card h3 {
+  margin: 0.45rem 0 0.25rem;
+}
+
+.product-card p {
+  margin: 0 0 1rem;
+  color: #53645a;
+}
+
+.product-card dl {
+  margin: 0 0 1.2rem;
+  display: grid;
+  gap: 0.6rem;
+}
+
+.product-card dl div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.margin-field {
+  display: grid;
+  gap: 0.45rem;
+  margin-bottom: 1rem;
+}
+
+.margin-field span {
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #875b1f;
+}
+
+.share-code {
+  display: block;
+  margin-top: 0.9rem;
+  padding: 0.75rem 0.9rem;
+  border-radius: 16px;
+  background: rgba(31, 92, 70, 0.08);
+  color: #1f5c46;
+}
+
+.checkout-card {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.checkout-card strong {
+  display: block;
+  margin-top: 0.25rem;
+  font-size: 1.1rem;
+}
+
+.order-note {
+  margin: 1rem 0 0;
+  color: #1f5c46;
+  font-weight: 600;
+}
+
+@media (max-width: 900px) {
+  .hero,
+  .section-grid,
+  .metrics-grid,
+  .two-column,
+  .form-grid,
+  .product-grid,
+  .checkout-card,
+  .mini-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .hero__copy,
+  .hero__panel,
+  .panel,
+  .product-card {
+    border-radius: 22px;
+  }
+}

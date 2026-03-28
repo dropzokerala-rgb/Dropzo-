@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dropzo Links</title>
+    <style>
+      body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: linear-gradient(180deg, #f4f8f6 0%, #eaf0ed 100%);
+        color: #1f2937;
+      }
+      .wrap {
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 40px 20px;
+      }
+      .hero {
+        background: linear-gradient(135deg, #0f766e 0%, #1d4ed8 100%);
+        color: white;
+        padding: 28px;
+        border-radius: 24px;
+        margin-bottom: 24px;
+      }
+      .links {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+      }
+      a {
+        display: block;
+        text-decoration: none;
+        background: white;
+        border: 1px solid #d7dfe7;
+        border-radius: 18px;
+        padding: 20px;
+        color: #111827;
+      }
+      strong {
+        display: block;
+        margin-bottom: 8px;
+        font-size: 20px;
+      }
+      @media (max-width: 800px) {
+        .links { grid-template-columns: 1fr; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="hero">
+        <h1>Dropzo Local Web App</h1>
+        <p>Open each role as a separate browser link. These pages share the same local JSON data.</p>
+      </div>
+      <div class="links">
+        <a href="http://localhost:5101">
+          <strong>User App</strong>
+          <span>Place orders and track status</span>
+        </a>
+        <a href="http://localhost:5102">
+          <strong>Rider App</strong>
+          <span>Accept and deliver orders</span>
+        </a>
+        <a href="http://localhost:5103">
+          <strong>Admin Panel</strong>
+          <span>Assign riders and monitor all orders</span>
+        </a>
+      </div>
+    </div>
+  </body>
+</html>
